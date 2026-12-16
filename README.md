@@ -2,7 +2,7 @@
 
 Este proyecto consume [JSONPlaceholder](https://jsonplaceholder.typicode.com), una API pública de prueba. Permite practicar solicitudes HTTP con distintos grupos de datos.
 
-> **Estado del proyecto:** el flujo CRUD de `posts` está implementado como ejemplo. Los demás grupos aparecen en el menú, pero sus operaciones deben ser desarrolladas por los estudiantes.
+> **Estado del proyecto:** los seis grupos (`posts`, `comments`, `albums`, `photos`, `todos` y `users`) tienen implementado su flujo CRUD completo (GET todos, GET por ID, POST, PUT y DELETE).
 
 ---
 
@@ -29,7 +29,7 @@ El menú principal permite seleccionar uno de estos grupos:
 5. `todos`
 6. `users`
 
-Solo `posts` tiene un submenú operativo. Para los otros grupos, el programa indica que su implementación queda a cargo de los estudiantes.
+Cada grupo abre un submenú con las operaciones CRUD y la opción 6 permite regresar al menú principal. La opción 0 del menú principal cierra la aplicación.
 
 <div style="page-break-after: always;"></div>
 
@@ -57,6 +57,11 @@ El código de referencia está organizado así:
 | `presentación/menu_api.py` | Muestra el menú principal y el submenú de `posts`. |
 | `presentación/presentacion_posts.py` | Solicita datos al usuario y presenta los resultados. |
 | `negocio/negocio_posts.py` | Envía las solicitudes HTTP y procesa sus respuestas. |
+| `auxiliares/solicitudes.py` | Envía solicitudes HTTP controlando fallos de conexión y valida códigos 2xx. |
+| `auxiliares/formatos.py` | Da formato a datos anidados (`address`, `company`) y booleanos. |
+| `negocio/negocio_<recurso>.py` | Un módulo de negocio por recurso (comments, albums, photos, todos, users). |
+| `presentación/presentacion_<recurso>.py` | Un módulo de presentación por recurso. |
+| `presentación/validaciones.py` | Validaciones reutilizables de enteros, textos, emails, URLs, booleanos y coordenadas. |
 | `main.py` | Inicia la aplicación. |
 
 ### Datos de una publicación

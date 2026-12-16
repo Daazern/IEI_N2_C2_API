@@ -12,3 +12,16 @@ from auxiliares.urls import(
 from auxiliares.menus import(
     grupos
 )
+
+from auxiliares.solicitudes import (
+    enviar_solicitud,
+    es_exitosa,
+    leer_json,
+    describir_error
+)
+
+from auxiliares.formatos import (
+    formatear_direccion,
+    formatear_empresa,
+    formatear_booleano
+)
